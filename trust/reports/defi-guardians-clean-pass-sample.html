@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';" />
+  <title>Guardianes DeFi — Circuit Breakers & Clean Pass (EIP-712) — Sentinel Fleet Trust Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17; --surface: #111827; --border: #1f2937;
+      --text: #e5e7eb; --muted: #9ca3af; --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 32px 20px 64px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 1.55rem; color: #fff; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 20px; }
+    h2 { font-size: 1.08rem; color: #fff; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); font-weight: 600; background: rgba(56, 189, 248, 0.06); }
+    ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    li { margin-bottom: 6px; }
+    pre { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; background: #070a10; border: 1px solid var(--border); border-radius: 8px; padding: 16px; overflow-x: auto; color: #cbd5e1; }
+    .hash-box { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #cbd5e1; word-break: break-all; }
+    .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: #06101c; font-weight: 600; font-size: 0.88rem; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <strong>Sentinel Fleet · Technical Evidence Viewer</strong>
+      <a href="/trust">&larr; Volver a /trust</a>
+    </div>
+    <h1>Guardianes DeFi — Circuit Breakers & Clean Pass (EIP-712)</h1>
+    <p class="sub">Reporte Técnico de Muestra Anonimizado · EEA EthTrust & OWASP Smart Contract Top 10</p>
+    <div class="card">
+      <p style="margin-bottom:14px;color:var(--muted);">Verificación determinística de invariantes on-chain (desviación spot-oráculo, solvencia de reservas y análisis estático de opcodes) con estructura de atestación tipada EIP-712.</p>
+      <a class="btn" href="/trust/reports/defi-guardians-clean-pass-sample.pdf" download>Descargar PDF Vectorizado</a>
+      <a href="/trust/reports/defi-guardians-clean-pass-sample.json" download>Descargar JSON</a>
+    </div>
+    <div class="card">
+      <h2>Matriz de Evidencia (Muestra Anonimizada)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Invariant ID</th><th>Deterministic Specification</th><th>Observed Metric</th><th>Verdict</th></tr></thead>
+          <tbody><tr><td>INV-ORACLE-01</td><td>DEX Spot vs Reference Oracle Deviation <= 300 bps</td><td>42 bps</td><td>PASS</td></tr><tr><td>INV-SOLVENCY-02</td><td>Protocol Accounting Reserve Ratio >= 100.00%</td><td>104.85%</td><td>PASS</td></tr><tr><td>INV-BYTECODE-03</td><td>Unverified Delegatecall / Selfdestruct Static Triage</td><td>0 unsafe patterns</td><td>CLEAN_PASS</td></tr><tr><td>INV-BREAKER-04</td><td>Circuit Breaker Capped Pause Policy (max 2 / window)</td><td>0 pauses used</td><td>ARMED_STANDBY</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Notas Técnicas y Verificación SHA-256</h2>
+      <ul><li>EIP-712 Typed Attestation: CleanPassAttestation binds assessmentId, invariantsHash, maxDeviationBps, and issuedAt under chainId-scoped domain separation.</li><li>AS-IS Mitigation Scope: Non-custodial automated triage and circuit-breaker tooling; does not guarantee absolute protocol invulnerability or assume third-party smart contract liability.</li></ul>
+      <div class="hash-box" style="margin-top:14px;">
+        <div><strong>PDF sha256sum (defi-guardians-clean-pass-sample.pdf):</strong> b51a58ec4b97fa8bc5d37e0ecabf8269abf130e9c73d4647f011a7d1652def41</div>
+        <div style="margin-top:4px;"><strong>JSON Manifest sha256sum (defi-guardians-clean-pass-sample.json):</strong> e13626585bb7a2d2f47e1c310e8d241748faefbdafee76bca9d3cbf4456488b6</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Bloque JSON Verificable</h2>
+      <pre>{
+  "schema": "sentinel.defi_guardian.clean_pass_sample.v1",
+  "service": "DeFi Guardians / Circuit Breakers & Clean Pass",
+  "sample_id": "GUARDIAN-SAMPLE-2026-12",
+  "design_frameworks": [
+    "EEA EthTrust Security Levels (Design Reference)",
+    "OWASP Smart Contract Top 10 (Invariant Triage)"
+  ],
+  "disclaimer": "Non-custodial deterministic mitigation sample. Provided AS-IS without guarantee of absolute invulnerability.",
+  "invariants_checked": [
+    {
+      "id": "INV-ORACLE-01",
+      "check": "DEX Spot vs Reference Oracle Deviation <= 300 bps",
+      "observed": "42 bps",
+      "verdict": "PASS"
+    },
+    {
+      "id": "INV-SOLVENCY-02",
+      "check": "Protocol Accounting Reserve Ratio >= 100.00%",
+      "observed": "104.85%",
+      "verdict": "PASS"
+    },
+    {
+      "id": "INV-BYTECODE-03",
+      "check": "Unverified Delegatecall / Selfdestruct Static Triage",
+      "observed": "0 unsafe patterns",
+      "verdict": "CLEAN_PASS"
+    },
+    {
+      "id": "INV-BREAKER-04",
+      "check": "Circuit Breaker Capped Pause Policy (max 2 / window)",
+      "observed": "0 pauses used",
+      "verdict": "ARMED_STANDBY"
+    }
+  ],
+  "eip712_typed_structure": {
+    "types": {
+      "EIP712Domain": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "chainId",
+          "type": "uint256"
+        }
+      ],
+      "CleanPassAttestation": [
+        {
+          "name": "assessmentId",
+          "type": "bytes32"
+        },
+        {
+          "name": "invariantsHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "maxDeviationBps",
+          "type": "uint32"
+        },
+        {
+          "name": "issuedAt",
+          "type": "uint64"
+        },
+        {
+          "name": "cleanPass",
+          "type": "bool"
+        }
+      ]
+    },
+    "primaryType": "CleanPassAttestation",
+    "domain": {
+      "name": "SentinelFleetCleanPass",
+      "version": "1",
+      "chainId": 8453
+    },
+    "message": {
+      "assessmentId": "0x7f4c9a10e8b24d319c6a00f1b2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f708192a3b",
+      "invariantsHash": "0x5e21b9d440c18a77c2d9f3a80194e7c6d5b4a39281706f5e4d3c2b1a09f8e7d6",
+      "maxDeviationBps": 42,
+      "issuedAt": 1765305600,
+      "cleanPass": true
+    }
+  }
+}
+</pre>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "sentinel-otari-shield-sample",
+    "title": "Sentinel Otari Shield — PII, API Key & FinOps Firewall",
+    "pdf_sha256": "d67adc562f228f01776e3887e974a99426295b09215ef67301b9426dd7f6de4f",
+    "json_sha256": "34b1dce157501dbbe823b318cc6c8059b64c2e2dc3abf2b8b182274c0531c1ab",
+    "pdf_bytes": 5379
+  },
+  {
+    "slug": "defi-guardians-clean-pass-sample",
+    "title": "Guardianes DeFi — Circuit Breakers & Clean Pass (EIP-712)",
+    "pdf_sha256": "b51a58ec4b97fa8bc5d37e0ecabf8269abf130e9c73d4647f011a7d1652def41",
+    "json_sha256": "e13626585bb7a2d2f47e1c310e8d241748faefbdafee76bca9d3cbf4456488b6",
+    "pdf_bytes": 5513
+  },
+  {
+    "slug": "auditoria-nocturna-merkle-sample",
+    "title": "Auditoría Nocturna (El Turno Nocturno) — Merkle / SHA-256",
+    "pdf_sha256": "23b7c921e69d66e194afc2d330f985d7a4c47b7c87187119e02a0ff2c87a8562",
+    "json_sha256": "e45913952ff3f8ca14cc41ca7601748064d984339199a00f08292466667a1a80",
+    "pdf_bytes": 5119
+  }
+]

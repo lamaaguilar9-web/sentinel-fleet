@@ -1,90 +1,772 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trust &amp; Security — Sentinel Fleet</title>
-  <meta name="description" content="Sentinel Fleet Vulnerability Disclosure Policy, Scope & Engagement Terms, Subprocessors, and Incident Response Commitment." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>Trust &amp; Security Center — Sentinel Fleet Technologies</title>
+  <meta name="description" content="Portal Central de Confianza B2B de Sentinel Fleet Technologies: Arquitectura Zero-Retention, RFC 9116, ToS AS-IS, DPA/Subprocesadores y Reportes Técnicos Verificables con SHA-256." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0b0f17;
       --surface: #121824;
+      --surface-2: #0d131f;
       --border: #1e293b;
       --text: #e2e8f0;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --ok: #34d399;
+      --warn: #fbbf24;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-    header { border-bottom: 1px solid var(--border); padding: 18px 0; }
-    .nav { display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-weight: 700; color: #fff; }
-    main { padding: 48px 0 64px; }
-    h1 { font-size: 2rem; color: #fff; margin-bottom: 10px; }
-    .lead { color: var(--muted); margin-bottom: 32px; }
-    .grid { display: grid; gap: 20px; }
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      background: rgba(11, 15, 23, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.08rem; color: #fff; letter-spacing: 0.01em; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; flex-wrap: wrap; }
+    .hero { padding: 56px 0 44px; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-2);
+      background: rgba(34, 211, 238, 0.08);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+      line-height: 1.2;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 820px;
+    }
+    .quick-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+    }
+    h2 { font-size: 1.45rem; color: #fff; margin-bottom: 12px; }
+    .section-desc { color: var(--muted); margin-bottom: 24px; max-width: 820px; font-size: 0.96rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
     }
-    .card h2 { font-size: 1.2rem; color: #fff; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.96rem; }
-    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+    .card h3 { font-size: 1.08rem; color: #fff; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .list { list-style: none; color: var(--muted); font-size: 0.92rem; }
+    .list li { margin-bottom: 8px; padding-left: 16px; position: relative; }
+    .list li::before { content: "•"; color: var(--ok); position: absolute; left: 0; }
+    .notice {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .notice-warn {
+      border-left-color: var(--warn);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+      font-weight: 600;
+    }
+    td { color: var(--muted); }
+    .evidence-stack { display: grid; gap: 24px; }
+    .evidence-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .evidence-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .evidence-header h3 { font-size: 1.18rem; color: #fff; margin-bottom: 4px; }
+    .meta-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    .btn {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .btn-primary { background: var(--accent); color: #06101c; }
+    .btn-primary:hover { text-decoration: none; opacity: 0.92; }
+    .btn-outline {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .hash-panel {
+      background: #070a10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      word-break: break-all;
+    }
+    .hash-panel div + div { margin-top: 6px; }
+    .hash-label { color: var(--accent-2); font-weight: 600; }
+    details {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    pre {
+      margin-top: 12px;
+      background: #070a10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    footer {
+      padding: 36px 0 52px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="/">Sentinel Fleet</a>
-      <a href="/">Back to Home</a>
+      <a class="brand" href="/">Sentinel Fleet Technologies</a>
+      <nav class="nav-links">
+        <a href="#architecture">Arquitectura</a>
+        <a href="#disclosure">RFC 9116 (VDP)</a>
+        <a href="#tos">ToS &amp; AS-IS</a>
+        <a href="#privacy">Privacidad &amp; DPA</a>
+        <a href="#evidence">Evidencia SHA-256</a>
+        <a href="/">Volver al Inicio</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <h1>Trust &amp; Security</h1>
-    <p class="lead">Operational security commitments, disclosure policy, and data handling terms for Sentinel Fleet.</p>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">TRUST &amp; COMPLIANCE PORTAL · RFC 9116 · ZERO-RETENTION</div>
+        <h1>Portal Central de Confianza y Transparencia Técnica B2B</h1>
+        <p class="lead">
+          Documentación verificable sobre nuestra arquitectura de procesamiento en memoria volátil (Zero-Retention), política de divulgación responsable, términos operativos AS-IS, subprocesadores y reportes técnicos de muestra con integridad criptográfica SHA-256.
+        </p>
+        <div class="quick-bar">
+          <a class="pill mono" href="/.well-known/security.txt">/.well-known/security.txt</a>
+          <a class="pill" href="mailto:security@sentinelfleet.tech">security@sentinelfleet.tech</a>
+          <a class="pill" href="#evidence">3 Reportes PDF + JSON Verificables</a>
+        </div>
+      </div>
+    </section>
 
-    <div class="grid">
-      <section class="card">
-        <h2>1. Vulnerability Disclosure Policy</h2>
-        <p>We welcome responsible security reports affecting <strong>sentinelfleet.tech</strong> assets only. Report findings to <a href="mailto:luis.growthhq@gmail.com">luis.growthhq@gmail.com</a> (see <a href="/.well-known/security.txt">/.well-known/security.txt</a>). We acknowledge valid reports within a <strong>48-hour SLA</strong>.</p>
-      </section>
+    <!-- a) Arquitectura y Controles de Seguridad -->
+    <section id="architecture">
+      <div class="container">
+        <div class="section-tag">Sección A · Security Architecture</div>
+        <h2>Arquitectura y Controles de Seguridad</h2>
+        <p class="section-desc">
+          Nuestros sistemas están diseñados bajo principios de mínimo privilegio, inspección determinística en tránsito y ausencia de almacenamiento persistente de cargas sensibles.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Procesamiento Zero-Retention (Memoria Volátil)</h3>
+            <ul class="list">
+              <li>Inspección y filtrado de prompts, cabeceras MCP y credenciales estrictamente en memoria RAM volátil.</li>
+              <li><strong>0 bytes</strong> de prompts, llaves API o datos personales (PII) persistidos en disco.</li>
+              <li>Purga automatizada en 30 días para artefactos documentales de auditoría (CBOMs y reportes) salvo instrucción escrita en contrario.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Marcos Técnicos de Diseño Aplicados</h3>
+            <ul class="list">
+              <li><strong>OWASP Top 10 for LLM Applications</strong> y <strong>OWASP AISVS 1.0</strong>: mitigación de inyección de prompts, fuga de secretos (LLM06) y consumo no acotado (LLM10 FinOps Pre-Debit).</li>
+              <li><strong>NIST AI RMF 1.0</strong>: funciones de mapeo, medición de latencia/riesgo y gobernanza operativa.</li>
+              <li><strong>NIST FIPS 203/204/205 &amp; NIST IR 8547</strong>: inventarios criptográficos (CBOM) y migración híbrida TLS post-cuántica.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="notice">
+          <strong>Declaración de Transparencia Metodológica:</strong> Las referencias a OWASP Top 10 for LLM Applications, NIST AI RMF, NIST FIPS 203/204/205 y EEA EthTrust describen <strong>marcos públicos de diseño técnico e ingeniería aplicados internamente</strong> en nuestra arquitectura y listas de verificación; no representan certificaciones, acreditaciones ni sellos comerciales pagados emitidos por organismos terceros.
+        </div>
+      </div>
+    </section>
 
-      <section class="card">
-        <h2>2. Scope &amp; Engagement Terms</h2>
-        <p>All audits, migrations, and assessments require <strong>prior written authorization</strong> and mutual NDA where applicable. Client source code, CBOMs, and engagement artifacts are <strong>deleted within 30 days</strong> of completion unless otherwise agreed in writing.</p>
-      </section>
+    <!-- b) Divulgación Responsable (RFC 9116) -->
+    <section id="disclosure">
+      <div class="container">
+        <div class="section-tag">Sección B · Vulnerability Disclosure Policy</div>
+        <h2>Divulgación Responsable (RFC 9116)</h2>
+        <p class="section-desc">
+          Agradecemos la colaboración de investigadores de seguridad que actúen de buena fe para reportar posibles vulnerabilidades en los activos propios de <code>sentinelfleet.tech</code>.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Canal Oficial y Alcance</h3>
+            <p><strong>Contacto oficial:</strong> <a class="mono" href="mailto:security@sentinelfleet.tech">security@sentinelfleet.tech</a></p>
+            <p><strong>Manifiesto RFC 9116:</strong> <a class="mono" href="/.well-known/security.txt">https://sentinelfleet.tech/.well-known/security.txt</a></p>
+            <p><strong>SLA de respuesta:</strong> Acuse de recibo dentro de las primeras <strong>48 horas</strong> hábiles para reportes legítimos sobre activos bajo el dominio <code>sentinelfleet.tech</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Reglas de Compromiso y Exclusión de Bug Bounty</h3>
+            <ul class="list">
+              <li><strong>Sin Programa de Recompensas (No Bug Bounty):</strong> Este es exclusivamente un canal de aviso responsable de buena fe; no ofrecemos pagos, recompensas económicas ni bounties por reportes no solicitados.</li>
+              <li><strong>Pruebas Prohibidas:</strong> Quedan estrictamente prohibidas las pruebas destructivas, denegación de servicio (<strong>DDoS</strong>), fuerza bruta, ingeniería social, phishing o escaneos automatizados intrusivos de alto volumen.</li>
+              <li>No acceda, modifique ni exfiltre datos que no le pertenezcan; detenga la prueba en cuanto confirme la existencia técnica del hallazgo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section class="card">
-        <h2>3. Subprocessors</h2>
-        <p>We rely on a minimal set of infrastructure subprocessors: <strong>Hostinger</strong> (compute hosting), <strong>Cloudflare</strong> (DNS &amp; edge protection), and <strong>OpenRouter</strong> configured with <strong>Zero Data Retention (ZDR)</strong>.</p>
-      </section>
+    <!-- c) Términos de Servicio (ToS) y Limitación de Responsabilidad -->
+    <section id="tos">
+      <div class="container">
+        <div class="section-tag">Sección C · Terms of Service &amp; Liability</div>
+        <h2>Términos de Servicio (ToS) y Limitación de Responsabilidad</h2>
+        <div class="card">
+          <h3>Provisión "AS-IS" ("TAL CUAL") y Alcance de Mitigación</h3>
+          <p>
+            Todos los servicios de software, gateways, scripts de auditoría, reportes CBOM, reglas de firewall y monitores de invariantes de <strong>Sentinel Fleet Technologies</strong> se proporcionan <strong>"AS-IS" ("TAL CUAL")</strong> y según disponibilidad, sin garantías implícitas de comerciabilidad o idoneidad para un propósito particular más allá de lo pactado expresamente por escrito en un acuerdo comercial firmado (MSA/SOW).
+          </p>
+          <p>
+            <strong>Sin Garantía de Invulnerabilidad Absoluta:</strong> Sentinel Fleet Technologies provee mecanismos técnicos determinísticos de mitigación, filtrado preventivo, control presupuestario (FinOps) y triaje criptográfico. Ningún control de seguridad informática elimina el 100% del riesgo operativo ni garantiza inmunidad absoluta frente a vulnerabilidades de día cero (zero-day), errores lógicos en sistemas del cliente o compromisos de infraestructura externa.
+          </p>
+          <div class="notice notice-warn">
+            <strong>Limitación de Responsabilidad Financiera y Legal:</strong> Sentinel Fleet Technologies opera bajo un modelo estrictamente <strong>no custodial (non-custodial)</strong> y no administra ni retiene fondos de terceros. En la máxima medida permitida por la legislación aplicable, Sentinel Fleet Technologies no asume responsabilidad financiera, patrimonial, indirecta ni legal por pérdidas económicas, exploits, caídas de red, fluctuaciones de oráculos, penalizaciones o fallos ocurridos en protocolos DeFi de terceros, proveedores externos de modelos de lenguaje (LLMs) o redes blockchain públicas/privadas.
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section class="card">
-        <h2>4. Incident Response Commitment</h2>
-        <p>Production configurations and critical state maintain <strong>off-host backups</strong>. In the event of a confirmed security incident affecting client data or services, we commit to <strong>notification within 24 hours</strong>.</p>
-      </section>
+    <!-- d) Política de Privacidad, DPA y Subprocesadores -->
+    <section id="privacy">
+      <div class="container">
+        <div class="section-tag">Sección D · Privacy, DPA &amp; Subprocessors</div>
+        <h2>Política de Privacidad, DPA y Subprocesadores</h2>
+        <p class="section-desc">
+          Aplicamos recolección mínima de datos (Data Minimization). En auditorías bajo NDA y autorización escrita, el Cliente actúa como Responsable y Sentinel Fleet Technologies como Encargado, eliminando repositorios temporales y artefactos en un plazo máximo de 30 días tras finalizar el servicio. En caso de incidente de seguridad confirmado con impacto en activos de clientes, notificamos en menos de 24 horas y mantenemos respaldos de configuración fuera del host.
+        </p>
+        <div class="card" style="overflow-x:auto;">
+          <h3>Listado Transparente de Subprocesadores Activos</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Subprocesador</th>
+                <th>Función Técnica</th>
+                <th>Política de Datos y Controles</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#fff;">GitHub Pages</strong></td>
+                <td>Alojamiento estático del sitio público y portal <code>/trust</code></td>
+                <td>Contenido público estático únicamente; sin procesamiento de datos confidenciales de clientes.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#fff;">Cloudflare</strong></td>
+                <td>Gestión DNS, transporte TLS híbrido y protección perimetral</td>
+                <td>Metadatos de enrutamiento HTTP/TLS en tránsito; mitigación de tráfico anómalo en el borde.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#fff;">Hostinger</strong></td>
+                <td>Infraestructura VPS dedicada para servicios y gateways aislados</td>
+                <td>Aislamiento por firewall UFW y servicios con mínimo privilegio; respaldos fuera del host.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#fff;">OpenRouter</strong></td>
+                <td>Enrutamiento de inferencia hacia modelos LLM</td>
+                <td>Configurado con <strong>Zero Data Retention (ZDR)</strong>, enmascaramiento previo por Otari Shield y <strong>tope estricto de consumo (FinOps hard cap)</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top:14px;font-size:0.86rem;">
+            Documentación ejecutiva complementaria:
+            <a href="/Sentinel_Fleet_Arquitectura_Seguridad.pdf" download>Arquitectura de Seguridad (PDF)</a> ·
+            <a href="/Sentinel_Fleet_Cuestionario_Seguridad_B2B.pdf" download>Cuestionario B2B CAIQ-Lite (PDF)</a> ·
+            <a href="/Sentinel_Fleet_DPA_Privacidad.pdf" download>DPA &amp; Privacidad B2B (PDF)</a>
+          </p>
+        </div>
+      </div>
+    </section>
 
-      <section class="card">
-        <h2>5. Security Documentation, B2B Questionnaire &amp; DPA (PDF)</h2>
-        <p>Download our executive overview, CAIQ-Lite B2B Security Questionnaire, and B2B DPA &amp; Privacy Policy: <a href="/Sentinel_Fleet_Arquitectura_Seguridad.pdf" download><strong>Sentinel_Fleet_Arquitectura_Seguridad.pdf</strong></a> · <a href="/Sentinel_Fleet_Cuestionario_Seguridad_B2B.pdf" download><strong>Sentinel_Fleet_Cuestionario_Seguridad_B2B.pdf</strong></a> · <a href="/Sentinel_Fleet_DPA_Privacidad.pdf" download><strong>Sentinel_Fleet_DPA_Privacidad.pdf</strong></a>.</p>
-      </section>
-    </div>
+    <!-- e) Centro de Evidencia Técnica (3 Reportes de Muestra Anonimizados) -->
+    <section id="evidence">
+      <div class="container">
+        <div class="section-tag">Sección E · Verifiable Technical Evidence</div>
+        <h2>Centro de Evidencia Técnica (Reportes de Muestra Anonimizados)</h2>
+        <p class="section-desc">
+          Cada reporte de muestra incluye vista HTML interactiva, PDF vectorizado generado automáticamente y manifiesto JSON canónico. Cualquier auditor puede verificar la integridad binaria descargando el archivo y ejecutando <code>sha256sum</code>.
+        </p>
+
+        <div class="evidence-stack">
+          <!-- Card 1: Sentinel Otari Shield -->
+          <article class="evidence-card">
+            <div class="evidence-header">
+              <div>
+                <h3>1. Sentinel Otari Shield — Firewall de PII, Llaves API y FinOps</h3>
+                <p style="color:var(--muted);font-size:0.92rem;">Inspección en memoria volátil con latencia p95 <strong>14.2 ms (&lt; 18 ms)</strong>, redacción de secretos y gobernador Pre-Debit.</p>
+              </div>
+              <div class="meta-tags">
+                <span class="tag">OWASP LLM Top 10</span>
+                <span class="tag">NIST AI RMF</span>
+                <span class="tag">&lt;18 ms p95</span>
+                <span class="tag">Zero-Retention</span>
+              </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Event ID</th>
+                    <th>Control / Rule</th>
+                    <th>Masked Artifact</th>
+                    <th>Latency</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">EVT-2026-0912-01</td>
+                    <td class="mono">LLM06_SECRET_API_KEY_MASK</td>
+                    <td class="mono">sk-proj-****89aF</td>
+                    <td class="mono">11.8 ms</td>
+                    <td class="mono" style="color:var(--ok);">MASKED_IN_RAM</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">EVT-2026-0912-02</td>
+                    <td class="mono">LLM06_PII_CONTACT_REDACT</td>
+                    <td class="mono">c.ops@****.enterprise</td>
+                    <td class="mono">13.4 ms</td>
+                    <td class="mono" style="color:var(--ok);">REDACTED_ZDR</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">EVT-2026-0912-03</td>
+                    <td class="mono">LLM10_FINOPS_PRE_DEBIT_CAP</td>
+                    <td class="mono">est_cost=$4.80 &gt; tx_cap=$1.50</td>
+                    <td class="mono">4.1 ms</td>
+                    <td class="mono" style="color:var(--warn);">BLOCKED_PRE_DEBIT</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">EVT-2026-0912-04</td>
+                    <td class="mono">MCP_BEARER_CREDENTIAL_SCRUB</td>
+                    <td class="mono">Bearer eyJhbG****9xKq</td>
+                    <td class="mono">15.9 ms</td>
+                    <td class="mono" style="color:var(--ok);">MASKED_IN_RAM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="hash-panel">
+              <div><span class="hash-label">PDF sha256sum (sentinel-otari-shield-sample.pdf):</span> d67adc562f228f01776e3887e974a99426295b09215ef67301b9426dd7f6de4f</div>
+              <div><span class="hash-label">JSON Manifest sha256sum (impreso en pie del PDF):</span> 34b1dce157501dbbe823b318cc6c8059b64c2e2dc3abf2b8b182274c0531c1ab</div>
+            </div>
+
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/trust/reports/sentinel-otari-shield-sample.pdf" download>Descargar PDF Vectorizado</a>
+              <a class="btn btn-outline" href="/trust/reports/sentinel-otari-shield-sample.html">Ver Reporte HTML</a>
+              <a class="btn btn-outline" href="/trust/reports/sentinel-otari-shield-sample.json" download>Descargar JSON</a>
+              <a class="btn btn-outline mono" href="/trust/reports/sentinel-otari-shield-sample.pdf.sha256" download>.sha256</a>
+            </div>
+
+            <details>
+              <summary>Ver bloque JSON verificable (sentinel.otari_shield.audit_sample.v1)</summary>
+              <pre>{
+  "schema": "sentinel.otari_shield.audit_sample.v1",
+  "service": "Sentinel Otari Shield",
+  "sample_id": "OTARI-SAMPLE-2026-12",
+  "design_frameworks": [
+    "OWASP Top 10 for LLM Applications (Design Controls)",
+    "NIST AI RMF 1.0 (Map / Measure / Manage Controls)"
+  ],
+  "disclaimer": "Technical design frameworks applied; not paid third-party certifications. Anonymized synthetic sample.",
+  "telemetry_summary": {
+    "p95_latency_ms": 14.2,
+    "sla_target_ms": "&lt;18.0",
+    "disk_retention_bytes": 0,
+    "processing_mode": "VOLATILE_RAM_ZERO_RETENTION",
+    "finops_pre_debit_governor": "ENFORCED"
+  },
+  "masked_events": [
+    {
+      "event_id": "EVT-2026-0912-01",
+      "rule": "LLM06_SECRET_API_KEY_MASK",
+      "masked_token": "sk-proj-****89aF",
+      "latency_ms": 11.8,
+      "action": "MASKED_IN_RAM"
+    },
+    {
+      "event_id": "EVT-2026-0912-02",
+      "rule": "LLM06_PII_CONTACT_REDACT",
+      "masked_token": "c.ops@****.enterprise",
+      "latency_ms": 13.4,
+      "action": "REDACTED_ZDR"
+    },
+    {
+      "event_id": "EVT-2026-0912-03",
+      "rule": "LLM10_FINOPS_PRE_DEBIT_CAP",
+      "masked_token": "est_cost=$4.80 &gt; tx_cap=$1.50",
+      "latency_ms": 4.1,
+      "action": "BLOCKED_PRE_DEBIT"
+    },
+    {
+      "event_id": "EVT-2026-0912-04",
+      "rule": "MCP_BEARER_CREDENTIAL_SCRUB",
+      "masked_token": "Bearer eyJhbG****9xKq",
+      "latency_ms": 15.9,
+      "action": "MASKED_IN_RAM"
+    }
+  ]
+}</pre>
+            </details>
+          </article>
+
+          <!-- Card 2: DeFi Guardians -->
+          <article class="evidence-card">
+            <div class="evidence-header">
+              <div>
+                <h3>2. Guardianes DeFi — Circuit Breakers &amp; Clean Pass</h3>
+                <p style="color:var(--muted);font-size:0.92rem;">Evaluación determinística de invariantes on-chain y estructura de atestación criptográfica tipada <strong>EIP-712</strong>.</p>
+              </div>
+              <div class="meta-tags">
+                <span class="tag">EEA EthTrust</span>
+                <span class="tag">OWASP Smart Contract Top 10</span>
+                <span class="tag">EIP-712 Typed Data</span>
+              </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invariant ID</th>
+                    <th>Deterministic Specification</th>
+                    <th>Observed Metric</th>
+                    <th>Verdict</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">INV-ORACLE-01</td>
+                    <td>DEX Spot vs Reference Oracle Deviation &lt;= 300 bps</td>
+                    <td class="mono">42 bps</td>
+                    <td class="mono" style="color:var(--ok);">PASS</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">INV-SOLVENCY-02</td>
+                    <td>Protocol Accounting Reserve Ratio &gt;= 100.00%</td>
+                    <td class="mono">104.85%</td>
+                    <td class="mono" style="color:var(--ok);">PASS</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">INV-BYTECODE-03</td>
+                    <td>Unverified Delegatecall / Selfdestruct Static Triage</td>
+                    <td class="mono">0 unsafe patterns</td>
+                    <td class="mono" style="color:var(--ok);">CLEAN_PASS</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">INV-BREAKER-04</td>
+                    <td>Circuit Breaker Capped Pause Policy (max 2 / window)</td>
+                    <td class="mono">0 pauses used</td>
+                    <td class="mono" style="color:var(--accent-2);">ARMED_STANDBY</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="hash-panel">
+              <div><span class="hash-label">PDF sha256sum (defi-guardians-clean-pass-sample.pdf):</span> b51a58ec4b97fa8bc5d37e0ecabf8269abf130e9c73d4647f011a7d1652def41</div>
+              <div><span class="hash-label">JSON Manifest sha256sum (impreso en pie del PDF):</span> e13626585bb7a2d2f47e1c310e8d241748faefbdafee76bca9d3cbf4456488b6</div>
+            </div>
+
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/trust/reports/defi-guardians-clean-pass-sample.pdf" download>Descargar PDF Vectorizado</a>
+              <a class="btn btn-outline" href="/trust/reports/defi-guardians-clean-pass-sample.html">Ver Reporte HTML</a>
+              <a class="btn btn-outline" href="/trust/reports/defi-guardians-clean-pass-sample.json" download>Descargar JSON</a>
+              <a class="btn btn-outline mono" href="/trust/reports/defi-guardians-clean-pass-sample.pdf.sha256" download>.sha256</a>
+            </div>
+
+            <details>
+              <summary>Ver bloque JSON verificable con estructura EIP-712 (CleanPassAttestation)</summary>
+              <pre>{
+  "schema": "sentinel.defi_guardian.clean_pass_sample.v1",
+  "service": "DeFi Guardians / Circuit Breakers &amp; Clean Pass",
+  "sample_id": "GUARDIAN-SAMPLE-2026-12",
+  "design_frameworks": [
+    "EEA EthTrust Security Levels (Design Reference)",
+    "OWASP Smart Contract Top 10 (Invariant Triage)"
+  ],
+  "disclaimer": "Non-custodial deterministic mitigation sample. Provided AS-IS without guarantee of absolute invulnerability.",
+  "eip712_typed_structure": {
+    "primaryType": "CleanPassAttestation",
+    "domain": {
+      "name": "SentinelFleetCleanPass",
+      "version": "1",
+      "chainId": 8453
+    },
+    "types": {
+      "CleanPassAttestation": [
+        { "name": "assessmentId", "type": "bytes32" },
+        { "name": "invariantsHash", "type": "bytes32" },
+        { "name": "maxDeviationBps", "type": "uint32" },
+        { "name": "issuedAt", "type": "uint64" },
+        { "name": "cleanPass", "type": "bool" }
+      ]
+    },
+    "message": {
+      "assessmentId": "0x7f4c9a10e8b24d319c6a00f1b2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f708192a3b",
+      "invariantsHash": "0x5e21b9d440c18a77c2d9f3a80194e7c6d5b4a39281706f5e4d3c2b1a09f8e7d6",
+      "maxDeviationBps": 42,
+      "issuedAt": 1765305600,
+      "cleanPass": true
+    }
+  }
+}</pre>
+            </details>
+          </article>
+
+          <!-- Card 3: El Turno Nocturno -->
+          <article class="evidence-card">
+            <div class="evidence-header">
+              <div>
+                <h3>3. Auditoría Nocturna (El Turno Nocturno) — Conciliación Merkle / SHA-256</h3>
+                <p style="color:var(--muted);font-size:0.92rem;">Trazabilidad determinística de lotes nocturnos mediante encadenamiento de hashes <strong>Merkle Tree / SHA-256</strong> sin exposición de PII.</p>
+              </div>
+              <div class="meta-tags">
+                <span class="tag">Merkle Tree</span>
+                <span class="tag">SHA-256 Chain</span>
+                <span class="tag">Zero-PII Audit</span>
+              </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Leaf</th>
+                    <th>Reconciliation Batch</th>
+                    <th>Leaf SHA-256</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">LEAF-00</td>
+                    <td>Batch Settlement #TN-8841-A</td>
+                    <td class="mono">356ac17457225998...f2cb3aa</td>
+                    <td class="mono" style="color:var(--ok);">RECONCILED</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">LEAF-01</td>
+                    <td>Ledger Invariant Check #TN-8841-B</td>
+                    <td class="mono">4b0af6641a2958a4...dddccb</td>
+                    <td class="mono" style="color:var(--ok);">RECONCILED</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">LEAF-02</td>
+                    <td>FinOps Spend Ledger #TN-8841-C</td>
+                    <td class="mono">da3d26fa73606550...749ec5</td>
+                    <td class="mono" style="color:var(--ok);">RECONCILED</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">LEAF-03</td>
+                    <td>Zero-Retention Purge Proof #TN-8841-D</td>
+                    <td class="mono">1cc16889feebf2d7...13f994</td>
+                    <td class="mono" style="color:var(--ok);">RECONCILED</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="hash-panel">
+              <div><span class="hash-label">Merkle Root (SHA-256):</span> 9a52e08b19889a04c8e2b96fcc6ca9e0a0a1397577176f7291c441e498008044</div>
+              <div><span class="hash-label">PDF sha256sum (auditoria-nocturna-merkle-sample.pdf):</span> 23b7c921e69d66e194afc2d330f985d7a4c47b7c87187119e02a0ff2c87a8562</div>
+              <div><span class="hash-label">JSON Manifest sha256sum (impreso en pie del PDF):</span> e45913952ff3f8ca14cc41ca7601748064d984339199a00f08292466667a1a80</div>
+            </div>
+
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/trust/reports/auditoria-nocturna-merkle-sample.pdf" download>Descargar PDF Vectorizado</a>
+              <a class="btn btn-outline" href="/trust/reports/auditoria-nocturna-merkle-sample.html">Ver Reporte HTML</a>
+              <a class="btn btn-outline" href="/trust/reports/auditoria-nocturna-merkle-sample.json" download>Descargar JSON</a>
+              <a class="btn btn-outline mono" href="/trust/reports/auditoria-nocturna-merkle-sample.pdf.sha256" download>.sha256</a>
+            </div>
+
+            <details>
+              <summary>Ver bloque JSON verificable (sentinel.turno_nocturno.merkle_reconciliation.v1)</summary>
+              <pre>{
+  "schema": "sentinel.turno_nocturno.merkle_reconciliation.v1",
+  "service": "Auditoria Nocturna (El Turno Nocturno)",
+  "sample_id": "NOCTURNO-SAMPLE-2026-12",
+  "hash_algorithm": "SHA-256 (Hex Pair Concatenation)",
+  "leaves": [
+    {
+      "leaf_id": "LEAF-00",
+      "description": "Batch Settlement #TN-8841-A",
+      "sha256": "356ac17457225998d344bbe8eba55d476e46bf4c6242cd72ce1604e51f2cb3aa",
+      "status": "RECONCILED"
+    },
+    {
+      "leaf_id": "LEAF-01",
+      "description": "Ledger Invariant Check #TN-8841-B",
+      "sha256": "4b0af6641a2958a4da491190c7e67ceacebee2eacac3204bd7419ac859dddccb",
+      "status": "RECONCILED"
+    },
+    {
+      "leaf_id": "LEAF-02",
+      "description": "FinOps Spend Ledger #TN-8841-C",
+      "sha256": "da3d26fa736065500b042c9b315a51f3f936bca9a4e331f4e469bdcc47749ec5",
+      "status": "RECONCILED"
+    },
+    {
+      "leaf_id": "LEAF-03",
+      "description": "Zero-Retention Purge Proof #TN-8841-D",
+      "sha256": "1cc16889feebf2d728777a2f1654b54b949ba187b37b80691b17eecb2713f994",
+      "status": "RECONCILED"
+    }
+  ],
+  "merkle_tree": {
+    "level_1": [
+      "cb08a73b1a310dff7d315585e7a633c8cee275eb38ba2cc641fb4d820eeca85f",
+      "a9a5d8114e9bc8f4fd68f8383fc1086c8017d877af2059f28c421c76826b1593"
+    ],
+    "merkle_root": "9a52e08b19889a04c8e2b96fcc6ca9e0a0a1397577176f7291c441e498008044"
+  }
+}</pre>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="container">
-      Sentinel Fleet Technologies · <a href="/">sentinelfleet.tech</a> · <a href="/.well-known/security.txt">security.txt</a>
+    <div class="container footer-flex">
+      <div>
+        <strong>Sentinel Fleet Technologies</strong> · <a href="/">sentinelfleet.tech</a>
+      </div>
+      <div>
+        <a href="/trust">Trust &amp; Security</a> ·
+        <a class="mono" href="/.well-known/security.txt">/.well-known/security.txt</a> ·
+        <a href="mailto:security@sentinelfleet.tech">security@sentinelfleet.tech</a>
+      </div>
     </div>
   </footer>
 </body>

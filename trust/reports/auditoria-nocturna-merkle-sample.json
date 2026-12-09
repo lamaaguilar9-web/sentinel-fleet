@@ -1,0 +1,40 @@
+{
+  "schema": "sentinel.turno_nocturno.merkle_reconciliation.v1",
+  "service": "Auditoria Nocturna (El Turno Nocturno)",
+  "sample_id": "NOCTURNO-SAMPLE-2026-12",
+  "hash_algorithm": "SHA-256 (Hex Pair Concatenation)",
+  "disclaimer": "Anonymized nightly reconciliation trace. Zero PII stored on disk.",
+  "leaves": [
+    {
+      "leaf_id": "LEAF-00",
+      "description": "Batch Settlement #TN-8841-A",
+      "sha256": "356ac17457225998d344bbe8eba55d476e46bf4c6242cd72ce1604e51f2cb3aa",
+      "status": "RECONCILED"
+    },
+    {
+      "leaf_id": "LEAF-01",
+      "description": "Ledger Invariant Check #TN-8841-B",
+      "sha256": "4b0af6641a2958a4da491190c7e67ceacebee2eacac3204bd7419ac859dddccb",
+      "status": "RECONCILED"
+    },
+    {
+      "leaf_id": "LEAF-02",
+      "description": "FinOps Spend Ledger #TN-8841-C",
+      "sha256": "da3d26fa736065500b042c9b315a51f3f936bca9a4e331f4e469bdcc47749ec5",
+      "status": "RECONCILED"
+    },
+    {
+      "leaf_id": "LEAF-03",
+      "description": "Zero-Retention Purge Proof #TN-8841-D",
+      "sha256": "1cc16889feebf2d728777a2f1654b54b949ba187b37b80691b17eecb2713f994",
+      "status": "RECONCILED"
+    }
+  ],
+  "merkle_tree": {
+    "level_1": [
+      "cb08a73b1a310dff7d315585e7a633c8cee275eb38ba2cc641fb4d820eeca85f",
+      "a9a5d8114e9bc8f4fd68f8383fc1086c8017d877af2059f28c421c76826b1593"
+    ],
+    "merkle_root": "9a52e08b19889a04c8e2b96fcc6ca9e0a0a1397577176f7291c441e498008044"
+  }
+}

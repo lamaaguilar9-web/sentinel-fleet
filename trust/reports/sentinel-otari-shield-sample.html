@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';" />
+  <title>Sentinel Otari Shield — PII, API Key & FinOps Firewall — Sentinel Fleet Trust Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17; --surface: #111827; --border: #1f2937;
+      --text: #e5e7eb; --muted: #9ca3af; --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 32px 20px 64px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 1.55rem; color: #fff; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 20px; }
+    h2 { font-size: 1.08rem; color: #fff; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); font-weight: 600; background: rgba(56, 189, 248, 0.06); }
+    ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    li { margin-bottom: 6px; }
+    pre { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; background: #070a10; border: 1px solid var(--border); border-radius: 8px; padding: 16px; overflow-x: auto; color: #cbd5e1; }
+    .hash-box { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #cbd5e1; word-break: break-all; }
+    .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: #06101c; font-weight: 600; font-size: 0.88rem; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <strong>Sentinel Fleet · Technical Evidence Viewer</strong>
+      <a href="/trust">&larr; Volver a /trust</a>
+    </div>
+    <h1>Sentinel Otari Shield — PII, API Key & FinOps Firewall</h1>
+    <p class="sub">Reporte Técnico de Muestra Anonimizado · OWASP LLM Top 10 & NIST AI RMF</p>
+    <div class="card">
+      <p style="margin-bottom:14px;color:var(--muted);">Evidencia de filtrado en memoria volátil (Zero-Retention), latencia p95 < 18 ms (14.2 ms medido), enmascaramiento de secretos (sk-proj-****89aF) y bloqueo preventivo FinOps Pre-Debit.</p>
+      <a class="btn" href="/trust/reports/sentinel-otari-shield-sample.pdf" download>Descargar PDF Vectorizado</a>
+      <a href="/trust/reports/sentinel-otari-shield-sample.json" download>Descargar JSON</a>
+    </div>
+    <div class="card">
+      <h2>Matriz de Evidencia (Muestra Anonimizada)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Event ID</th><th>Control / Rule</th><th>Masked Artifact</th><th>Latency</th><th>Outcome</th></tr></thead>
+          <tbody><tr><td>EVT-2026-0912-01</td><td>LLM06_SECRET_API_KEY_MASK</td><td>sk-proj-****89aF</td><td>11.8 ms</td><td>MASKED_IN_RAM</td></tr><tr><td>EVT-2026-0912-02</td><td>LLM06_PII_CONTACT_REDACT</td><td>c.ops@****.enterprise</td><td>13.4 ms</td><td>REDACTED_ZDR</td></tr><tr><td>EVT-2026-0912-03</td><td>LLM10_FINOPS_PRE_DEBIT_CAP</td><td>est_cost=$4.80 > tx_cap=$1.50</td><td>4.1 ms</td><td>BLOCKED_PRE_DEBIT</td></tr><tr><td>EVT-2026-0912-04</td><td>MCP_BEARER_CREDENTIAL_SCRUB</td><td>Bearer eyJhbG****9xKq</td><td>15.9 ms</td><td>MASKED_IN_RAM</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Notas Técnicas y Verificación SHA-256</h2>
+      <ul><li>Zero-Retention Declaration: Payloads are inspected strictly in volatile RAM; 0 bytes of prompts, API keys, or PII are written to persistent storage.</li><li>Framework Alignment Note: Controls follow OWASP Top 10 for LLM Applications and NIST AI RMF engineering guidance (self-applied technical architecture, not a paid external certification).</li></ul>
+      <div class="hash-box" style="margin-top:14px;">
+        <div><strong>PDF sha256sum (sentinel-otari-shield-sample.pdf):</strong> d67adc562f228f01776e3887e974a99426295b09215ef67301b9426dd7f6de4f</div>
+        <div style="margin-top:4px;"><strong>JSON Manifest sha256sum (sentinel-otari-shield-sample.json):</strong> 34b1dce157501dbbe823b318cc6c8059b64c2e2dc3abf2b8b182274c0531c1ab</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Bloque JSON Verificable</h2>
+      <pre>{
+  "schema": "sentinel.otari_shield.audit_sample.v1",
+  "service": "Sentinel Otari Shield",
+  "sample_id": "OTARI-SAMPLE-2026-12",
+  "design_frameworks": [
+    "OWASP Top 10 for LLM Applications (Design Controls)",
+    "NIST AI RMF 1.0 (Map / Measure / Manage Controls)"
+  ],
+  "disclaimer": "Technical design frameworks applied; not paid third-party certifications. Anonymized synthetic sample.",
+  "telemetry_summary": {
+    "p95_latency_ms": 14.2,
+    "sla_target_ms": "<18.0",
+    "disk_retention_bytes": 0,
+    "processing_mode": "VOLATILE_RAM_ZERO_RETENTION",
+    "finops_pre_debit_governor": "ENFORCED"
+  },
+  "masked_events": [
+    {
+      "event_id": "EVT-2026-0912-01",
+      "rule": "LLM06_SECRET_API_KEY_MASK",
+      "masked_token": "sk-proj-****89aF",
+      "latency_ms": 11.8,
+      "action": "MASKED_IN_RAM"
+    },
+    {
+      "event_id": "EVT-2026-0912-02",
+      "rule": "LLM06_PII_CONTACT_REDACT",
+      "masked_token": "c.ops@****.enterprise",
+      "latency_ms": 13.4,
+      "action": "REDACTED_ZDR"
+    },
+    {
+      "event_id": "EVT-2026-0912-03",
+      "rule": "LLM10_FINOPS_PRE_DEBIT_CAP",
+      "masked_token": "est_cost=$4.80 > tx_cap=$1.50",
+      "latency_ms": 4.1,
+      "action": "BLOCKED_PRE_DEBIT"
+    },
+    {
+      "event_id": "EVT-2026-0912-04",
+      "rule": "MCP_BEARER_CREDENTIAL_SCRUB",
+      "masked_token": "Bearer eyJhbG****9xKq",
+      "latency_ms": 15.9,
+      "action": "MASKED_IN_RAM"
+    }
+  ]
+}
+</pre>
+    </div>
+  </div>
+</body>
+</html>
