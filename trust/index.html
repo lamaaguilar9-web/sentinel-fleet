@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trust &amp; Security — Sentinel Fleet</title>
+  <meta name="description" content="Sentinel Fleet Vulnerability Disclosure Policy, Scope & Engagement Terms, Subprocessors, and Incident Response Commitment." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121824;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--border); padding: 18px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 700; color: #fff; }
+    main { padding: 48px 0 64px; }
+    h1 { font-size: 2rem; color: #fff; margin-bottom: 10px; }
+    .lead { color: var(--muted); margin-bottom: 32px; }
+    .grid { display: grid; gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h2 { font-size: 1.2rem; color: #fff; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">Sentinel Fleet</a>
+      <a href="/">Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Trust &amp; Security</h1>
+    <p class="lead">Operational security commitments, disclosure policy, and data handling terms for Sentinel Fleet.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Vulnerability Disclosure Policy</h2>
+        <p>We welcome responsible security reports affecting <strong>sentinelfleet.tech</strong> assets only. Report findings to <a href="mailto:luis.growthhq@gmail.com">luis.growthhq@gmail.com</a> (see <a href="/.well-known/security.txt">/.well-known/security.txt</a>). We acknowledge valid reports within a <strong>48-hour SLA</strong>.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Scope &amp; Engagement Terms</h2>
+        <p>All audits, migrations, and assessments require <strong>prior written authorization</strong> and mutual NDA where applicable. Client source code, CBOMs, and engagement artifacts are <strong>deleted within 30 days</strong> of completion unless otherwise agreed in writing.</p>
+      </section>
+
+      <section class="card">
+        <h2>3. Subprocessors</h2>
+        <p>We rely on a minimal set of infrastructure subprocessors: <strong>Hostinger</strong> (compute hosting), <strong>Cloudflare</strong> (DNS &amp; edge protection), and <strong>OpenRouter</strong> configured with <strong>Zero Data Retention (ZDR)</strong>.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Incident Response Commitment</h2>
+        <p>Production configurations and critical state maintain <strong>off-host backups</strong>. In the event of a confirmed security incident affecting client data or services, we commit to <strong>notification within 24 hours</strong>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Sentinel Fleet Technologies · <a href="/">sentinelfleet.tech</a> · <a href="/.well-known/security.txt">security.txt</a>
+    </div>
+  </footer>
+</body>
+</html>
