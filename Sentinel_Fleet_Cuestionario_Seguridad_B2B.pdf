@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1546 >>
+stream
+BT
+/F2 18 Tf 1 0 0 1 50 745 Tm (Sentinel Fleet Technologies) Tj
+/F2 13 Tf 1 0 0 1 50 717 Tm (Cuestionario de Seguridad B2B \\(CAIQ-Lite\\) - 10 Dominios) Tj
+/F1 10 Tf 1 0 0 1 50 676 Tm (1. GRC & Divulgacion: /.well-known/security.txt \\(RFC 9116\\), SLA 48h, NDA y autorizacion escrita.) Tj
+/F1 10 Tf 1 0 0 1 50 656 Tm (2. Zero-Leak Perimeter: Sentinel Otari Shield para agentes IA y servidores MCP \\(AISVS 1.0\\).) Tj
+/F1 10 Tf 1 0 0 1 50 636 Tm (3. Criptografia y Transporte: Post-Quantum TLS \\(NIST FIPS 203/204/205, IR 8547\\) + firmas EIP-712.) Tj
+/F1 10 Tf 1 0 0 1 50 616 Tm (4. Retencion de Datos: Zero Data Retention \\(ZDR\\) y purga automatica de artefactos en 30 dias.) Tj
+/F1 10 Tf 1 0 0 1 50 596 Tm (5. Gobernanza FinOps: Pre-Debit FinOps Governor y controles OWASP Agentic Top 10 \\(2026\\).) Tj
+/F1 10 Tf 1 0 0 1 50 576 Tm (6. Seguridad de Codigo \\(SAST\\): Analisis estatico continuo con Bandit y Slither previo a despliegue.) Tj
+/F1 10 Tf 1 0 0 1 50 556 Tm (7. Aislamiento de Infraestructura: Nginx con minimo privilegio, loopback 127.0.0.1 y UFW.) Tj
+/F1 10 Tf 1 0 0 1 50 536 Tm (8. Respuesta a Incidentes: Notificacion en 24h y canal directo security@sentinelfleet.tech.) Tj
+/F1 10 Tf 1 0 0 1 50 516 Tm (9. Continuidad Operativa: Distribucion CDN/edge, health probes de API y backups fuera del host.) Tj
+/F1 10 Tf 1 0 0 1 50 496 Tm (10. Subprocesadores: Hostinger \\(compute\\), Cloudflare \\(DNS/CDN\\) y OpenRouter con ZDR activado.) Tj
+/F2 10 Tf 1 0 0 1 50 458 Tm (Mas informacion: https://sentinelfleet.tech/trust) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1994
+%%EOF
